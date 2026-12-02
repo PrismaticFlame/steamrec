@@ -199,7 +199,7 @@ function App() {
                 <textarea
                   ref={textareaRef}
                   rows={1}
-                  placeholder="Describe a game you'd like to play..."
+                  placeholder="Describe a game you want..."
                   value={input}
                   onChange={handleInput}
                   onKeyDown={handleKeyDown}
@@ -297,7 +297,7 @@ function App() {
             <textarea
               ref={textareaRef}
               rows={1}
-              placeholder="Describe a game you'd like to play..."
+              placeholder="Describe a game you want..."
               value={input}
               onChange={handleInput}
               onKeyDown={handleKeyDown}

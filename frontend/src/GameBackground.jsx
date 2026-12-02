@@ -19,12 +19,23 @@ const NORMAL_SPEED = 0.5; // px per frame at 60fps
 const SLOW_SPEED = 0.15;
 const LERP_FACTOR = 0.03; // how quickly speed transitions
 
+
 function GameBackground({ visible, slow }) {
   const scrollRef = useRef(null);
   const offsetRef = useRef(0);
+  const scaleRef = useRef(1);
   const speedRef = useRef(NORMAL_SPEED);
   const targetSpeedRef = useRef(NORMAL_SPEED);
   const rafRef = useRef(null);
+
+  useEffect(() => {
+    const update = () => {
+      scaleRef.current = Math.min(1, window.innerWidth / 1200);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
   useEffect(() => {
     targetSpeedRef.current = slow ? SLOW_SPEED : NORMAL_SPEED;
@@ -41,7 +52,7 @@ function GameBackground({ visible, slow }) {
       speedRef.current +=
         (targetSpeedRef.current - speedRef.current) * LERP_FACTOR;
 
-      offsetRef.current += speedRef.current * delta;
+      offsetRef.current += speedRef.current * delta *scaleRef.current;
 
       const el = scrollRef.current;
       if (el) {
